@@ -1,5 +1,11 @@
 # @sikora-software/eslint-config-react
 
+## 0.2.0
+
+### Minor Changes
+
+- Resolve imports with the root `tsconfig.json` only, which makes linting much faster. Monorepos linted from the root that define `paths` in nested packages need to set the resolver's `project` option, see the README
+
 ## 0.1.9
 
 ### Patch Changes

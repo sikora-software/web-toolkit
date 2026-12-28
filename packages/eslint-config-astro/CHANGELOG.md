@@ -1,5 +1,12 @@
 # @sikora-software/eslint-config-astro
 
+## 0.3.0
+
+### Minor Changes
+
+- Resolve imports with the root `tsconfig.json` only, which makes linting much faster. Monorepos linted from the root that define `paths` in nested packages need to set the resolver's `project` option, see the README
+- Lint `<script>` blocks in `.astro` files, which were silently skipped, and apply the strict and stylistic TypeScript rules that need no type information to `.astro` files
+
 ## 0.2.5
 
 ### Patch Changes

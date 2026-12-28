@@ -9,6 +9,13 @@ import tseslint from 'typescript-eslint';
 
 import baseConfig from '@sikora-software/eslint-config';
 
+const untypedTypescriptRules = Object.assign(
+  {},
+  ...[...tseslint.configs.strict, ...tseslint.configs.stylistic]
+    .filter((entry) => !('files' in entry))
+    .map((entry) => entry.rules),
+);
+
 /** @type {import('eslint').Linter.Config[]} */
 const config = [
   ...baseConfig,
@@ -45,7 +52,11 @@ const config = [
     },
 
     rules: {
+      ...untypedTypescriptRules,
+
       'jsx-a11y-x/alt-text': 'error',
+
+      'no-unused-vars': 'off',
 
       '@typescript-eslint/no-unused-vars': [
         'warn',
@@ -63,14 +74,18 @@ const config = [
   // Embedded scripts inside Astro files
   {
     files: ['**/*.astro/*.js', '**/*.astro/*.ts'],
-    ...tseslint.configs.disableTypeChecked,
+    plugins: {
+      '@typescript-eslint': tseslint.plugin,
+    },
     languageOptions: {
       parser: typescriptParser,
       parserOptions: {
+        projectService: false,
         sourceType: 'module',
       },
     },
     rules: {
+      ...tseslint.configs.disableTypeChecked.rules,
       'no-undef': 'off',
     },
   },
@@ -91,7 +106,7 @@ const config = [
 
         typescript: {
           alwaysTryTypes: true,
-          project: ['**/tsconfig.json'],
+          project: 'tsconfig.json',
         },
       },
     },

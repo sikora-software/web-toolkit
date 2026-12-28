@@ -48,6 +48,25 @@ Directives use:
 
 `app*`
 
+## Monorepos
+
+Import paths are resolved with the `tsconfig.json` in the directory where ESLint runs. If you run ESLint from a monorepo root and define `paths` in nested packages, point the resolver to them:
+
+```javascript
+import config from '@sikora-software/eslint-config-angular';
+
+export default [
+  ...config,
+  {
+    settings: {
+      'import-x/resolver': {
+        typescript: { project: ['packages/*/tsconfig.json'] },
+      },
+    },
+  },
+];
+```
+
 ---
 
 ## Author

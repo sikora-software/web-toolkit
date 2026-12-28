@@ -57,7 +57,7 @@ const config = defineConfig([
         node: { extensions: ['.js', '.ts'] },
         typescript: {
           alwaysTryTypes: true,
-          project: ['**/tsconfig.json'],
+          project: 'tsconfig.json',
         },
       },
     },
