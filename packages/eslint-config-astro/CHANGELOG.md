@@ -1,5 +1,13 @@
 # @sikora-software/eslint-config-astro
 
+## 0.2.5
+
+### Patch Changes
+
+- fdb4ec8: Updated dependencies
+- Updated dependencies [fdb4ec8]
+  - @sikora-software/eslint-config@0.2.6
+
 ## 0.2.4
 
 ### Patch Changes

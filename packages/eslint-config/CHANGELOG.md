@@ -1,5 +1,11 @@
 # @sikora-software/eslint-config
 
+## 0.2.6
+
+### Patch Changes
+
+- fdb4ec8: Updated dependencies
+
 ## 0.2.5
 
 ### Patch Changes

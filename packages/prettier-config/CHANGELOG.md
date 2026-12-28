@@ -1,5 +1,11 @@
 # @sikora-software/prettier-config
 
+## 0.1.4
+
+### Patch Changes
+
+- fdb4ec8: Updated dependencies
+
 ## 0.1.3
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @sikora-software/eslint-config-react
 
+## 0.1.9
+
+### Patch Changes
+
+- fdb4ec8: Updated dependencies
+- Updated dependencies [fdb4ec8]
+  - @sikora-software/eslint-config@0.2.6
+
 ## 0.1.8
 
 ### Patch Changes

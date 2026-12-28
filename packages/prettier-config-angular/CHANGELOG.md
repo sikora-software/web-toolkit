@@ -1,5 +1,13 @@
 # @sikora-software/prettier-config-angular
 
+## 0.1.4
+
+### Patch Changes
+
+- Format `index.html` as plain HTML instead of an Angular template
+- Updated dependencies [fdb4ec8]
+  - @sikora-software/prettier-config@0.1.4
+
 ## 0.1.3
 
 ### Patch Changes

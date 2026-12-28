@@ -1,7 +1,7 @@
 # @sikora-software/prettier-config
 
 [![npm version](https://img.shields.io/npm/v/@sikora-software/prettier-config.svg?style=flat-square)](https://www.npmjs.com/package/@sikora-software/prettier-config)
-[![license](https://img.shields.io/npm/l/@sikora-software/prettier-config.svg?style=flat-square)](https://github.com/sikora-software/@sikora-software/prettier-config/blob/main/LICENSE)
+[![license](https://img.shields.io/npm/l/@sikora-software/prettier-config.svg?style=flat-square)](https://github.com/sikora-software/web-toolkit/blob/main/LICENSE)
 
 Shared Prettier configuration for JavaScript, TypeScript, and web projects.
 
@@ -32,6 +32,7 @@ The base configuration defines common formatting conventions including:
 - Trailing commas
 - 120-character print width
 - LF line endings
+- Closing `>` of multi-line elements on the last attribute line (`bracketSameLine`)
 
 ## Framework configurations
 

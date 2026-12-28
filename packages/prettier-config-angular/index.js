@@ -9,6 +9,7 @@ const config = {
   overrides: [
     {
       files: '*.html',
+      excludeFiles: ['**/index.html'],
       options: {
         parser: 'angular',
       },
