@@ -1,6 +1,6 @@
 {
   "name": "@sikora-software/eslint-config-tailwind",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Shared ESLint configuration for Tailwind CSS projects using ESLint flat config.",
   "author": "Mateusz Sikora (https://sikora.software)",
   "license": "MIT",

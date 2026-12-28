@@ -1,5 +1,16 @@
 # @sikora-software/eslint-config-angular
 
+## 0.3.0
+
+### Minor Changes
+
+- 557b976: Turn off import rules that TypeScript already covers and stop linting `index.html` as an Angular template
+
+### Patch Changes
+
+- Updated dependencies [557b976]
+  - @sikora-software/eslint-config@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes

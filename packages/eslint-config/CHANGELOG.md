@@ -1,5 +1,11 @@
 # @sikora-software/eslint-config
 
+## 0.3.0
+
+### Minor Changes
+
+- 557b976: Require `===` except in `null` comparisons and allow unused variables and caught errors that start with `_`
+
 ## 0.2.6
 
 ### Patch Changes

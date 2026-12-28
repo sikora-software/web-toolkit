@@ -1,5 +1,16 @@
 # @sikora-software/eslint-config-react
 
+## 0.3.0
+
+### Minor Changes
+
+- 557b976: Report React Hooks problems once instead of twice and catch values such as `0` leaking from conditional rendering
+
+### Patch Changes
+
+- Updated dependencies [557b976]
+  - @sikora-software/eslint-config@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes

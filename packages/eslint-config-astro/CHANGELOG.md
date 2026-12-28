@@ -1,5 +1,17 @@
 # @sikora-software/eslint-config-astro
 
+## 0.4.0
+
+### Minor Changes
+
+- 557b976: Require `===` except in `null` comparisons and allow unused variables and caught errors that start with `_`
+
+### Patch Changes
+
+- 557b976: Report a missing `alt` once instead of twice
+- Updated dependencies [557b976]
+  - @sikora-software/eslint-config@0.3.0
+
 ## 0.3.0
 
 ### Minor Changes
