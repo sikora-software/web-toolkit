@@ -1,5 +1,17 @@
 # @sikora-software/eslint-config-angular
 
+## 0.5.0
+
+### Minor Changes
+
+- 029e14a: Report `use-lifecycle-interface`, duplicate imports and self imports as errors instead of warnings
+
+### Patch Changes
+
+- Updated dependencies [029e14a]
+- Updated dependencies [029e14a]
+  - @sikora-software/eslint-config@0.4.0
+
 ## 0.4.0
 
 ### Minor Changes

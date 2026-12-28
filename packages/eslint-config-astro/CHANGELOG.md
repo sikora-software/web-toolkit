@@ -1,5 +1,19 @@
 # @sikora-software/eslint-config-astro
 
+## 0.5.0
+
+### Minor Changes
+
+- 029e14a: Report duplicate imports and self imports as errors instead of warnings
+- 029e14a: Report unused variables in TypeScript and Astro files as errors instead of warnings
+
+### Patch Changes
+
+- 029e14a: Lint `<script>` blocks as TypeScript also when `typescript-eslint` is not installed directly, for example with pnpm
+- Updated dependencies [029e14a]
+- Updated dependencies [029e14a]
+  - @sikora-software/eslint-config@0.4.0
+
 ## 0.4.0
 
 ### Minor Changes

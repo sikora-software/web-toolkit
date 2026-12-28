@@ -1,5 +1,12 @@
 # @sikora-software/eslint-config
 
+## 0.4.0
+
+### Minor Changes
+
+- 029e14a: Add the import rules shared by the framework configurations as `@sikora-software/eslint-config/imports`
+- 029e14a: Report unused variables in TypeScript and Astro files as errors instead of warnings
+
 ## 0.3.0
 
 ### Minor Changes

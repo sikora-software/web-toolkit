@@ -1,5 +1,19 @@
 # @sikora-software/eslint-config-react
 
+## 0.4.0
+
+### Minor Changes
+
+- 029e14a: Remove the 300-line file limit
+- 029e14a: Import `.jsx` and `.tsx` files without the extension, which TypeScript accepts by default, instead of requiring it
+- 029e14a: Report every rule as an error instead of a warning, except `react-hooks/incompatible-library`
+
+### Patch Changes
+
+- Updated dependencies [029e14a]
+- Updated dependencies [029e14a]
+  - @sikora-software/eslint-config@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes

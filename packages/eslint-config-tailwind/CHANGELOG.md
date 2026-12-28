@@ -1,5 +1,11 @@
 # @sikora-software/eslint-config-tailwind
 
+## 0.3.0
+
+### Minor Changes
+
+- 029e14a: Report non-canonical and duplicate class names as errors instead of warnings
+
 ## 0.2.0
 
 ### Minor Changes
