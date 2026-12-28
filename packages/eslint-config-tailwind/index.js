@@ -28,9 +28,9 @@ const tailwind = ({ entryPoint, files }) => [
     },
 
     rules: {
-      'better-tailwindcss/enforce-canonical-classes': ['warn', { collapse: false }],
+      'better-tailwindcss/enforce-canonical-classes': ['error', { collapse: false }],
       'better-tailwindcss/no-conflicting-classes': 'error',
-      'better-tailwindcss/no-duplicate-classes': 'warn',
+      'better-tailwindcss/no-duplicate-classes': 'error',
     },
   },
 ];

@@ -8,7 +8,10 @@
   "private": true,
   "scripts": {
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "test": "node --test tests/*.test.js"
   },
   "repository": {
     "type": "git",
@@ -30,7 +33,25 @@
   ],
   "packageManager": "pnpm@12.31.0",
   "devDependencies": {
+    "@angular/core": "^22.3.4",
     "@changesets/cli": "^3.2.0",
-    "prettier": "^3.10.3"
+    "@sikora-software/eslint-config": "workspace:*",
+    "@sikora-software/eslint-config-angular": "workspace:*",
+    "@sikora-software/eslint-config-astro": "workspace:*",
+    "@sikora-software/eslint-config-react": "workspace:*",
+    "@sikora-software/eslint-config-tailwind": "workspace:*",
+    "@sikora-software/prettier-config": "workspace:*",
+    "@sikora-software/prettier-config-angular": "workspace:*",
+    "@sikora-software/prettier-config-astro": "workspace:*",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "react": "^19.3.1",
+    "rxjs": "^7.8.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3"
   }
 }

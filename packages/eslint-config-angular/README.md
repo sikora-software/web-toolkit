@@ -53,7 +53,7 @@ To use other prefixes, create the configuration with the `prefix` option:
 ```javascript
 import { createConfig } from '@sikora-software/eslint-config-angular';
 
-export default createConfig({ prefix: 'app' });
+export default createConfig({ prefix: 'admin' });
 ```
 
 It also accepts several prefixes, for example `prefix: ['app', 'ui']`.

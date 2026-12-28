@@ -5,6 +5,7 @@ import { defineConfig } from 'eslint/config';
 import importPlugin from 'eslint-plugin-import-x';
 
 import baseConfig from '@sikora-software/eslint-config';
+import importConfig from '@sikora-software/eslint-config/imports';
 
 /** @type {typeof import('./index.d.ts').createConfig} */
 export const createConfig = ({ prefix = 'app' } = {}) =>
@@ -33,6 +34,7 @@ export const createConfig = ({ prefix = 'app' } = {}) =>
             style: 'kebab-case',
           },
         ],
+        '@angular-eslint/use-lifecycle-interface': 'error',
         '@typescript-eslint/no-extraneous-class': [
           'error',
           {
@@ -52,69 +54,7 @@ export const createConfig = ({ prefix = 'app' } = {}) =>
     // Import rules.
     importPlugin.flatConfigs.recommended,
     importPlugin.flatConfigs.typescript,
-    {
-      settings: {
-        'import-x/parsers': { '@typescript-eslint/parser': ['.ts'] },
-        'import-x/resolver': {
-          node: { extensions: ['.js', '.ts'] },
-          typescript: {
-            alwaysTryTypes: true,
-            project: 'tsconfig.json',
-          },
-        },
-      },
-
-      rules: {
-        'import-x/extensions': [
-          'error',
-          'ignorePackages',
-          {
-            '': 'never',
-            js: 'never',
-            ts: 'never',
-          },
-        ],
-
-        'import-x/order': [
-          'error',
-          {
-            groups: ['builtin', 'external', 'internal', ['parent', 'sibling', 'index']],
-
-            pathGroups: [
-              {
-                pattern: '@/**',
-                group: 'internal',
-              },
-            ],
-
-            pathGroupsExcludedImportTypes: ['builtin'],
-
-            alphabetize: {
-              order: 'asc',
-              caseInsensitive: true,
-            },
-
-            'newlines-between': 'always',
-          },
-        ],
-
-        'sort-imports': [
-          'error',
-          {
-            ignoreCase: false,
-            ignoreDeclarationSort: true,
-            ignoreMemberSort: false,
-            memberSyntaxSortOrder: ['none', 'all', 'multiple', 'single'],
-            allowSeparatedGroups: false,
-          },
-        ],
-
-        'import-x/namespace': 'off',
-        'import-x/default': 'off',
-        'import-x/no-named-as-default': 'off',
-        'import-x/no-named-as-default-member': 'off',
-      },
-    },
+    importConfig,
 
     // Build output.
     {

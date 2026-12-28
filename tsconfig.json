@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "files": [
+    "packages/eslint-config-angular/index.js",
+    "packages/eslint-config-astro/index.js",
+    "packages/eslint-config-react/index.js",
+    "packages/eslint-config-tailwind/index.js",
+    "packages/eslint-config/imports.js",
+    "packages/eslint-config/index.js",
+    "packages/prettier-config-angular/index.js",
+    "packages/prettier-config-astro/index.js",
+    "packages/prettier-config/index.js"
+  ],
+  "include": ["*.js", "packages/*/*.d.ts", "tests/*.js"]
+}

@@ -24,11 +24,19 @@ export default config;
 ## What's included
 
 - ESLint recommended rules
-- TypeScript ESLint recommended rules
+- TypeScript ESLint strict type-checked and stylistic rules
+- Explicit return types on every TypeScript function
+- `type` instead of `interface`
+- `===` everywhere except in `null` comparisons
+- No unused variables, except names that start with `_`
 - Browser and Node.js globals
-- TypeScript code-quality rules
-- Consistent TypeScript type definitions
-- Unused variable detection
+
+## Requirements
+
+- ESLint 10+
+- TypeScript with a `tsconfig.json`
+
+The TypeScript rules use type information, so every linted `.ts` file must be included in a `tsconfig.json`. ESLint reports a parsing error for files outside it. Add such files to `include`, or ignore them in `eslint.config.js`.
 
 ## Framework configurations
 
