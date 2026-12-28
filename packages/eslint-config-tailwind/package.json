@@ -1,0 +1,49 @@
+{
+  "name": "@sikora-software/eslint-config-tailwind",
+  "version": "0.0.0",
+  "description": "Shared ESLint configuration for Tailwind CSS projects using ESLint flat config.",
+  "author": "Mateusz Sikora (https://sikora.software)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "eslint",
+    "eslint-config",
+    "eslint-config-tailwind",
+    "tailwind",
+    "tailwindcss",
+    "css",
+    "linting",
+    "code-quality",
+    "eslint-flat-config"
+  ],
+  "peerDependencies": {
+    "eslint": "^10.0.0",
+    "tailwindcss": "^4.1.17"
+  },
+  "dependencies": {
+    "eslint-plugin-better-tailwindcss": "^4.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sikora-software/web-toolkit.git",
+    "directory": "packages/eslint-config-tailwind"
+  },
+  "homepage": "https://github.com/sikora-software/web-toolkit/tree/main/packages/eslint-config-tailwind",
+  "bugs": {
+    "url": "https://github.com/sikora-software/web-toolkit/issues"
+  }
+}

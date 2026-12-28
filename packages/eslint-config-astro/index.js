@@ -3,7 +3,6 @@
 import * as astroParser from 'astro-eslint-parser';
 import eslintPluginAstro from 'eslint-plugin-astro';
 import importPluginX from 'eslint-plugin-import-x';
-import jsxA11yX from 'eslint-plugin-jsx-a11y-x';
 import typescriptParser from '@typescript-eslint/parser';
 import tseslint from 'typescript-eslint';
 
@@ -39,7 +38,6 @@ const config = [
   {
     files: ['**/*.astro'],
     plugins: {
-      'jsx-a11y-x': jsxA11yX,
       '@typescript-eslint': tseslint.plugin,
     },
 
@@ -54,8 +52,6 @@ const config = [
     rules: {
       ...untypedTypescriptRules,
 
-      'jsx-a11y-x/alt-text': 'error',
-
       'no-unused-vars': 'off',
 
       '@typescript-eslint/no-unused-vars': [
@@ -63,6 +59,9 @@ const config = [
         {
           argsIgnorePattern: '^_',
           destructuredArrayIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+          ignoreRestSiblings: true,
         },
       ],
       '@typescript-eslint/no-non-null-assertion': 'off',

@@ -12,6 +12,7 @@ The toolkit provides reusable ESLint and Prettier configurations for Astro, Reac
 - `@sikora-software/eslint-config-astro`
 - `@sikora-software/eslint-config-react`
 - `@sikora-software/eslint-config-angular`
+- `@sikora-software/eslint-config-tailwind`
 
 ### Prettier
 

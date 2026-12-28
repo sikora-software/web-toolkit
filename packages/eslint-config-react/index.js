@@ -9,6 +9,13 @@ import typescriptParser from '@typescript-eslint/parser';
 
 import baseConfig from '@sikora-software/eslint-config';
 
+const duplicateHookRules = Object.fromEntries(
+  Object.keys(reactHooks.configs.flat.recommended.rules)
+    .map((rule) => rule.replace('react-hooks/', 'react-x/'))
+    .filter((rule) => rule in (reactX.configs.recommended.rules ?? {}))
+    .map((rule) => [rule, 'off']),
+);
+
 /** @type {import('eslint').Linter.Config[]} */
 const config = [
   ...baseConfig,
@@ -38,7 +45,13 @@ const config = [
 
     rules: {
       ...reactX.configs.recommended.rules,
-      'react-x/prop-types': 'off',
+    },
+  },
+  {
+    files: ['**/*.{ts,tsx}'],
+
+    rules: {
+      'react-x/no-leaked-conditional-rendering': 'error',
     },
   },
 
@@ -52,6 +65,7 @@ const config = [
       ...reactHooks.configs.flat.recommended.rules,
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
+      ...duplicateHookRules,
     },
   },
 

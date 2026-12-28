@@ -44,6 +44,7 @@ const config = defineConfig([
   // Angular templates.
   {
     files: ['**/*.html'],
+    ignores: ['**/index.html'],
     extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
   },
 
@@ -106,6 +107,11 @@ const config = defineConfig([
           allowSeparatedGroups: false,
         },
       ],
+
+      'import-x/namespace': 'off',
+      'import-x/default': 'off',
+      'import-x/no-named-as-default': 'off',
+      'import-x/no-named-as-default-member': 'off',
     },
   },
 
