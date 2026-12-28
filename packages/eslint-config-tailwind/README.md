@@ -34,7 +34,9 @@ It works the same way with `@sikora-software/eslint-config-angular` and `@sikora
 ## What's included
 
 - Canonical class names, for example `break-words` → `wrap-break-word` and `min-w-[60rem]` → `min-w-240`
-- Automatic fixes with `eslint --fix`
+- Conflicting class names, for example `p-4 p-6`
+- Duplicate class names, for example `mt-2 mt-2`
+- Automatic fixes for canonical and duplicate class names with `eslint --fix`
 - Class names in variables ending with `Class`, `Classes` or `CLASS`
 
 Separate utilities are never merged, because `text-lg leading-relaxed` and `text-lg/relaxed` behave differently when a responsive text size follows.

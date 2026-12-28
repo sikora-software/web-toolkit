@@ -48,6 +48,16 @@ Directives use:
 
 `app*`
 
+To use other prefixes, create the configuration with the `prefix` option:
+
+```javascript
+import { createConfig } from '@sikora-software/eslint-config-angular';
+
+export default createConfig({ prefix: 'app' });
+```
+
+It also accepts several prefixes, for example `prefix: ['app', 'ui']`.
+
 ## Monorepos
 
 Import paths are resolved with the `tsconfig.json` in the directory where ESLint runs. If you run ESLint from a monorepo root and define `paths` in nested packages, point the resolver to them:
