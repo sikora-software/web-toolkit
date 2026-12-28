@@ -15,6 +15,12 @@ Astro parsing, accessibility rules, and import conventions.
 npm install --save-dev @sikora-software/eslint-config-astro eslint
 ```
 
+With pnpm, also install the accessibility plugin directly. Without it, the accessibility rules are skipped without a warning:
+
+```bash
+pnpm add --save-dev @sikora-software/eslint-config-astro eslint eslint-plugin-jsx-a11y-x
+```
+
 ## Usage
 
 Create `eslint.config.js` in your Astro project:

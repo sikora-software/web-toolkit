@@ -8,6 +8,7 @@ import importPlugin from 'eslint-plugin-import-x';
 import typescriptParser from '@typescript-eslint/parser';
 
 import baseConfig from '@sikora-software/eslint-config';
+import importConfig from '@sikora-software/eslint-config/imports';
 
 const duplicateHookRules = Object.fromEntries(
   Object.keys(reactHooks.configs.flat.recommended.rules)
@@ -15,6 +16,10 @@ const duplicateHookRules = Object.fromEntries(
     .filter((rule) => rule in (reactX.configs.recommended.rules ?? {}))
     .map((rule) => [rule, 'off']),
 );
+
+/** @param {Partial<import('eslint').Linter.RulesRecord>} [rules] */
+const warningsAsErrors = (rules = {}) =>
+  Object.fromEntries(Object.entries(rules).map(([rule, entry]) => [rule, entry === 'warn' ? 'error' : entry]));
 
 /** @type {import('eslint').Linter.Config[]} */
 const config = [
@@ -44,7 +49,7 @@ const config = [
     },
 
     rules: {
-      ...reactX.configs.recommended.rules,
+      ...warningsAsErrors(reactX.configs.recommended.rules),
     },
   },
   {
@@ -62,9 +67,8 @@ const config = [
     ...reactHooks.configs.flat.recommended,
 
     rules: {
-      ...reactHooks.configs.flat.recommended.rules,
-      'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'warn',
+      ...warningsAsErrors(reactHooks.configs.flat.recommended.rules),
+      'react-hooks/incompatible-library': 'warn',
       ...duplicateHookRules,
     },
   },
@@ -92,7 +96,7 @@ const config = [
 
     rules: {
       'react-refresh/only-export-components': [
-        'warn',
+        'error',
         {
           allowConstantExport: true,
         },
@@ -103,87 +107,14 @@ const config = [
   // Imports.
   importPlugin.flatConfigs.recommended,
   importPlugin.flatConfigs.typescript,
-  {
-    files: ['**/*.{js,jsx,ts,tsx}'],
-
-    settings: {
-      'import-x/parsers': {
-        '@typescript-eslint/parser': ['.ts', '.tsx'],
-      },
-
-      'import-x/resolver': {
-        node: {
-          extensions: ['.js', '.jsx', '.ts', '.tsx'],
-        },
-
-        typescript: {
-          alwaysTryTypes: true,
-          project: 'tsconfig.json',
-        },
-      },
-    },
-
-    rules: {
-      'import-x/extensions': [
-        'error',
-        'ignorePackages',
-        {
-          '': 'never',
-          js: 'never',
-          jsx: 'always',
-          ts: 'never',
-          tsx: 'always',
-        },
-      ],
-
-      'import-x/order': [
-        'error',
-        {
-          groups: ['builtin', 'external', 'internal', ['parent', 'sibling', 'index']],
-
-          pathGroups: [
-            {
-              pattern: '@/**',
-              group: 'internal',
-            },
-          ],
-
-          pathGroupsExcludedImportTypes: ['builtin'],
-
-          alphabetize: {
-            order: 'asc',
-            caseInsensitive: true,
-          },
-
-          'newlines-between': 'always',
-        },
-      ],
-
-      'sort-imports': [
-        'error',
-        {
-          ignoreCase: false,
-          ignoreDeclarationSort: true,
-          ignoreMemberSort: false,
-          memberSyntaxSortOrder: ['none', 'all', 'multiple', 'single'],
-          allowSeparatedGroups: true,
-        },
-      ],
-
-      'import-x/namespace': 'off',
-      'import-x/default': 'off',
-      'import-x/no-named-as-default': 'off',
-      'import-x/no-named-as-default-member': 'off',
-    },
-  },
+  importConfig,
 
   // React-specific project rules.
   {
     files: ['**/*.{jsx,tsx}'],
 
     rules: {
-      'no-console': 'warn',
-      'max-lines': ['error', 300],
+      'no-console': 'error',
     },
   },
 

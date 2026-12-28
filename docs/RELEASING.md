@@ -10,7 +10,12 @@ Before creating a release, run:
 
 ```bash
 pnpm run format:check
+pnpm run lint
+pnpm run typecheck
+pnpm run test
 ```
+
+The same checks run in GitHub Actions on every push to `main` and on every pull request.
 
 ## 2. Create a Changeset
 
@@ -96,8 +101,10 @@ Install dependencies and run all checks:
 
 ```bash
 pnpm install
-pnpm run lint
 pnpm run format:check
+pnpm run lint
+pnpm run typecheck
+pnpm run test
 ```
 
 Check the repository status:
@@ -211,8 +218,10 @@ pnpm changeset version
 Review generated changes
     ↓
 pnpm install
-pnpm run lint
 pnpm run format:check
+pnpm run lint
+pnpm run typecheck
+pnpm run test
     ↓
 Commit release versions
     ↓

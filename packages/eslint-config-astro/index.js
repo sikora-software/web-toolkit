@@ -7,6 +7,7 @@ import typescriptParser from '@typescript-eslint/parser';
 import tseslint from 'typescript-eslint';
 
 import baseConfig from '@sikora-software/eslint-config';
+import importConfig from '@sikora-software/eslint-config/imports';
 
 const untypedTypescriptRules = Object.assign(
   {},
@@ -37,6 +38,7 @@ const config = [
   // Astro files.
   {
     files: ['**/*.astro'],
+    processor: 'astro/client-side-ts',
     plugins: {
       '@typescript-eslint': tseslint.plugin,
     },
@@ -55,7 +57,7 @@ const config = [
       'no-unused-vars': 'off',
 
       '@typescript-eslint/no-unused-vars': [
-        'warn',
+        'error',
         {
           argsIgnorePattern: '^_',
           destructuredArrayIgnorePattern: '^_',
@@ -92,79 +94,15 @@ const config = [
   // Import rules.
   importPluginX.flatConfigs.recommended,
   importPluginX.flatConfigs.typescript,
+  importConfig,
   {
-    settings: {
-      'import-x/parsers': {
-        '@typescript-eslint/parser': ['.ts', '.tsx'],
-      },
-
-      'import-x/resolver': {
-        node: {
-          extensions: ['.js', '.jsx', '.ts', '.tsx'],
-        },
-
-        typescript: {
-          alwaysTryTypes: true,
-          project: 'tsconfig.json',
-        },
-      },
-    },
-
     rules: {
-      'import-x/extensions': [
-        'error',
-        'ignorePackages',
-        {
-          '': 'never',
-          js: 'never',
-          jsx: 'never',
-          ts: 'never',
-          tsx: 'never',
-        },
-      ],
-
-      'import-x/order': [
-        'error',
-        {
-          groups: ['builtin', 'external', 'internal', ['parent', 'sibling', 'index']],
-
-          pathGroups: [
-            {
-              pattern: '@/**',
-              group: 'internal',
-            },
-          ],
-
-          pathGroupsExcludedImportTypes: ['builtin'],
-
-          alphabetize: {
-            order: 'asc',
-            caseInsensitive: true,
-          },
-
-          'newlines-between': 'always',
-        },
-      ],
-
-      'sort-imports': [
-        'error',
-        {
-          ignoreDeclarationSort: true,
-          memberSyntaxSortOrder: ['none', 'all', 'multiple', 'single'],
-        },
-      ],
-
       'import-x/no-unresolved': [
         'error',
         {
           ignore: ['^~icons/', '^astro:'],
         },
       ],
-
-      'import-x/namespace': 'off',
-      'import-x/default': 'off',
-      'import-x/no-named-as-default': 'off',
-      'import-x/no-named-as-default-member': 'off',
     },
   },
 
