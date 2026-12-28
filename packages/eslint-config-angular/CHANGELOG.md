@@ -1,5 +1,11 @@
 # @sikora-software/eslint-config-angular
 
+## 0.4.0
+
+### Minor Changes
+
+- 9770650: Add `createConfig` with a `prefix` option for component and directive selectors
+
 ## 0.3.0
 
 ### Minor Changes
